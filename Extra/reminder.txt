@@ -1,0 +1,31 @@
+just reminder:  update progress for at least every 5 minutes
+time complexity , advanced algorith , for fast and smooth performance and also advanced network for fast , reliable connection matter
+don't edit or modify anything in /home/boss/Music/VNC_For_Android/ dir . only can analyze them , read them 
+you can only  edit and modify in /home/boss/Music/VNC_For_Android/VNC_For_IOS/ dir
+also make everything perfect
+
+
+reminder again : not only files , but also folder can be uploaded and downloaded , very fast on any type of and any version of https , http , tcp
+
+
+another reminder:  network connection 
+any type of any version of https , http , tcp support
+super fast , relibale , best
+
+also vnc_controll.py can support both android and ios client 
+almost all similar features
+maybe some exception can be there
+
+you can only edit nc_controll.py in /home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/ dir
+you can'
+
+you can't edit or modify : /home/boss/Music/VNC_For_Android/Our_version/vnc_client.py
+
+only can analyze them
+
+ another thing, remember, vnc_controll.py only need python to run , user can run vnc_controll.py from any system : linux ,windwos, mac, android, ios ,
+as python pre-installed is enough , so it basically run on any system .
+it will use browser where link will be paste . 
+
+
+before giving me final  , double check for possible issues and bugs 

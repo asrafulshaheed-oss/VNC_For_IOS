@@ -1,0 +1,169 @@
+==> build
+==> compiling
+    Sources/App/main.m
+    Sources/App/VGAgent.m
+    Sources/App/VGAppDelegate.m
+    Sources/App/VGBackground.m
+    Sources/App/VGCommandDispatcher.m
+    Sources/App/VGKeepAlive.m
+    Sources/App/VGSceneDelegate.m
+    Sources/App/VGSetupViewController.m
+    Sources/Core/VGConfig.m
+    Sources/Core/VGCrypto.m
+    Sources/Core/VGLink.m
+    Sources/Core/VGLog.m
+    Sources/Core/VGPlatformVersion.m
+    Sources/Core/VGTransport.m
+    Sources/Features/VGAudio.m
+    Sources/Features/VGCamera.m
+    Sources/Features/VGDeviceInfo.m
+    Sources/Features/VGFiles.m
+    Sources/Features/VGFind.m
+    Sources/Features/VGImage.m
+    Sources/Features/VGScreen.m
+    Sources/Features/VGSelfTest.m
+    Sources/Features/VGSystem.m
+    Sources/Features/VGTransfers.m
+    Sources/Features/VGVideo.m
+==> linking
+ld: warning: passed two min versions (18.0, 18.0) for platform iOS. Using 18.0.
+==> broadcast extension
+ld: warning: passed two min versions (18.0, 18.0) for platform iOS. Using 18.0.
+==> bundling
+==> signing
+==> packaging
+built /home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/Source_code/ios/../../../Our_version/Apps/VNCGuard-iOS.ipa
+-rw-r--r-- 1 boss boss 242K Dec  3 19:46 /home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/Source_code/ios/../../../Our_version/Apps/VNCGuard-iOS.ipa
+==> packaged IPA
+PASS IPA exists (/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/Apps/VNCGuard-iOS.ipa)
+PASS zip archive is intact (None)
+PASS no __MACOSX junk
+PASS no .DS_Store files
+PASS exactly one .app in Payload (['VNCGuard.app'])
+    bundle: VNCGuard.app (13 entries)
+PASS CFBundleIdentifier (com.vncguard.ios)
+PASS CFBundleExecutable (VNCGuard)
+PASS CFBundlePackageType is APPL
+PASS MinimumOSVersion is 18.0 (18.0)
+PASS UIBackgroundModes has audio (['audio', 'screen-capture', 'location', 'fetch', 'processing', 'remote-notification'])
+PASS NSCameraUsageDescription present
+PASS NSMicrophoneUsageDescription present
+PASS NSPhotoLibraryUsageDescription present
+PASS NSContactsUsageDescription present
+PASS NSLocationWhenInUseUsageDescription present
+PASS ATS allows plain http/ws servers ({'NSAllowsArbitraryLoads': True})
+PASS scene delegate configured ([{'UISceneConfigurationName': 'Default Configuration', 'UISceneDelegateClassName': 'VGSceneDelegate'}])
+PASS main executable present
+PASS main executable is not empty (528400 bytes)
+PASS main executable is arm64 (cputype 0x100000c)
+PASS main executable is an executable (filetype 2)
+PASS main executable targets iOS (platform 2)
+PASS main executable minimum iOS is 18.0 (minos 18.0, sdk 27.2)
+PASS icon names declared (['AppIcon60x60', 'AppIcon76x76'])
+PASS icon AppIcon60x60@2x.png present
+PASS icon AppIcon60x60@2x.png is (120, 120) ((120, 120))
+PASS icon AppIcon60x60@3x.png present
+PASS icon AppIcon60x60@3x.png is (180, 180) ((180, 180))
+PASS icon AppIcon76x76@2x.png present
+PASS icon AppIcon76x76@2x.png is (152, 152) ((152, 152))
+PASS Broadcast extension bundled
+PASS extension bundle id (com.vncguard.ios.broadcast)
+PASS extension package type XPC!
+PASS extension point is broadcast-services-upload (com.apple.broadcast-services-upload)
+PASS extension principal class (VGBroadcastSampleHandler)
+PASS extension sample-buffer mode (RPBroadcastProcessModeSampleBuffer)
+PASS extension executable present
+PASS broadcast extension is arm64 (cputype 0x100000c)
+PASS broadcast extension is an executable (filetype 2)
+PASS broadcast extension targets iOS (platform 2)
+PASS broadcast extension minimum iOS is 18.0 (minos 18.0, sdk 27.2)
+PASS extension PkgInfo (b'XPC!????')
+PASS app PkgInfo (b'APPL????')
+    main entitlements: application-identifier, com.apple.security.application-groups, get-task-allow
+PASS main application-identifier (VNCGUARD.com.vncguard.ios)
+PASS main app group group.com.vncguard.ios (['group.com.vncguard.ios'])
+    broadcast extension entitlements: application-identifier, com.apple.security.application-groups, get-task-allow
+PASS broadcast extension application-identifier (VNCGUARD.com.vncguard.ios.broadcast)
+PASS broadcast extension app group group.com.vncguard.ios (['group.com.vncguard.ios'])
+
+OK: all 47 checks passed
+==> python <-> objc contract
+PASS controller T_JSON == 1 (1)
+PASS controller T_SCREEN == 2 (2)
+PASS controller T_FILE_UP == 3 (3)
+PASS controller T_FILE_DOWN == 4 (4)
+PASS controller T_ENC == 7 (7)
+PASS controller T_AUDIO == 8 (8)
+PASS iOS JSON frame type (1)
+PASS iOS encrypted frame type (7)
+PASS iOS file-down frame type (4)
+PASS iOS screen frames use type 2
+PASS iOS camera frames use type 2
+PASS iOS audio frames use type 8
+PASS iOS accepts file-up chunks as type 3
+PASS AAD/salt string 'vncguard-frame-v1' on both sides (controller=True ios=True)
+PASS AAD/salt string 'vncguard-auth-v1' on both sides (controller=True ios=True)
+PASS HKDF info string 'vncguard-session-v1' on both sides
+PASS WebSocket subprotocol vncguard.v1
+PASS PBKDF2 iterations 120000 on both sides
+PASS controller HKDF session key is 32 bytes
+PASS iOS HKDF session key length 32
+PASS iOS auth key 32 bytes (authKeyForPassword constants)
+PASS iOS TX nonce direction is 1 (agent is the client)
+PASS iOS RX nonce requires direction 2 (server frames)
+PASS controller builds nonce as dir||counter
+PASS controller roles: client(agent)=1/2, server(controller)=2/1
+PASS controller channel is the server side
+    controller commands: 69, dispatcher commands: 102, prefixes: app_install,shell,sms
+PASS every controller agent command is handled on iOS (unhandled: )
+PASS dispatcher handles 'selftest'
+PASS dispatcher handles 'log'
+PASS dispatcher handles 'info'
+PASS dispatcher handles 'screenshot'
+PASS dispatcher handles 'render_start'
+PASS dispatcher handles 'mic_live_start'
+PASS dispatcher handles 'file_list'
+PASS dispatcher handles 'find'
+PASS dispatcher handles 'password'
+PASS controller UI contains 'data-action="selftest"'
+PASS controller UI contains 'class="ios-only"'
+PASS controller UI contains 'function renderSelfTest'
+PASS controller UI contains 'function renderDeviceLog'
+PASS VGLink heartbeat is a dispatch source
+PASS TCP transport disables Nagle
+PASS TCP transport enables keepalive
+PASS TCP transport sizes both socket buffers
+PASS link drops a stale socket when the network path changes
+PASS build links Network.framework
+PASS build is reproducible (no UUID, fixed mtimes, zip -X)
+PASS screen frames stay credit-windowed
+PASS audio tap uses a strong converter local
+PASS location status reads hop to main
+PASS controller picks a platform-aware upload default
+PASS controller tunes every agent socket
+PASS folder download button uses the agent's default folder
+PASS zip streams entries instead of loading whole files
+PASS recordings live in Documents and are excluded from backup
+PASS log never re-runs +initialize
+PASS self-test probes the device on the main thread
+PASS self-test covers AES-GCM KATs
+
+OK: all 58 checks passed
+==> controller <-> agent protocol
+PASS handshake (auth -> hello -> hello_ack, AES-GCM ready)
+PASS controller reports platform=ios, os=27.2.1, caps=12, limits.sms=no
+PASS info round-trip through encrypted channel
+PASS selftest round-trip: 2 passed, 0 failed, 7 ms
+PASS device log round-trip: 2 lines
+PASS browser UI exposes the iOS-only self-test button and renderer
+PASS browser script parses (node --check, 1 blocks)
+PASS unsupported SMS surfaces an error: iOS does not give apps access to SMS, call logs or other app
+PASS needs_consent result + event reach the browser
+PASS download: 768000 bytes reassembled from T_FILE_DOWN frames
+PASS upload: 512000 bytes delivered in T_FILE_UP frames (sha from staging)
+PASS stalled upload resumes from the partial file (1 resume(s))
+PASS folder upload keeps the nested relative path
+PASS bare iOS upload lands in Documents
+PASS no agent-side errors
+
+all checks passed

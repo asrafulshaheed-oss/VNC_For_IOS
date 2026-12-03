@@ -1,0 +1,304 @@
+VNC GUARD FOR iOS — NEXT-AGENT HANDOFF
+Last updated: 2026-12-03 01:10 (local, UTC+6)
+Project root: /home/boss/Music/VNC_For_Android/VNC_For_IOS
+Status: the real app NOW LAUNCHES on Revyl's iOS 27.0 simulator. The launch
+bug is fixed. Remaining work: connect it to the controller end-to-end and
+verify iOS 18.5 / real hardware.
+
+======================================================================
+0. READ THIS FIRST — REQUIRED ORDER
+======================================================================
+1. Read every file in Progress/:
+   - 00-START-HERE.md  (NOTE: uppercase; earlier notes sometimes call it
+     00-START-here.md)
+   - 01-FEASIBILITY.md
+   - 02-ARCHITECTURE.md
+   - 03-PROTOCOL.md
+   - 04-BUILD.md
+   - 05-WORKLOG.md      (newest first; the top entry is 2026-12-03 01:10)
+   - 06-FUTURE-AGENTS.md
+2. Read Extra/todo.txt and README.md.
+3. Read this file completely.
+4. Analyze the whole project directory before changing anything:
+   - Our_version/Source_code/ios/ (build.sh, Sources/App, Sources/Core,
+     Sources/Features, Sources/Broadcast, Resources/)
+   - Our_version/vnc_controll.py
+   - Our_version/Apps/
+   - Work/ (verify_ipa.py, check_contract.py, test_ios_agent.py,
+     run_checks.sh, toolchain/)
+   - Progress/
+5. Continue from section 2 below. Do not redo the solved launch debugging.
+
+======================================================================
+1. WHERE THE WORK LEFT OFF (2026-12-03 01:10)
+======================================================================
+SUCCESS — LAUNCH CRASH SOLVED:
+- Root cause: the iOS 27.0 simulator (Revyl) will not launch a Mach-O that
+  has no LC_UUID. Our build.sh added -Wl,-no_uuid for reproducible device
+  builds and also applied it to simulator builds. Every crashing build
+  lacked LC_UUID; the probe binaries that launched (Bisect C2, SceneProbe)
+  had it.
+- Decisive proof: the crashing VNC-build binary (base-c2, C2 main, old
+  ld64, -no_uuid) and the launching Bisect C2 binary were the same size
+  (59,840 bytes), same sections/addresses, same dylibs, same disassembly and
+  strings. The only load-command difference was LC_UUID (Bisect C2: ncmds 40,
+  UUID F30D7698-...; base-c2: ncmds 39, no UUID).
+- Fix: build.sh now adds -Wl,-no_uuid only for device builds. Simulator
+  builds keep the linker-generated LC_UUID.
+- Verified: rebuilt the real fix1 source with the old Theos ld64 and
+  sdk-sim, rcodesign-signed, uploaded as build
+  7211a5c5-7aea-4098-8434-3b306c9fd9a1 ("uuid-real"). revyl device start
+  returned device_ready: true, session
+  e7020e7b-068d-4aa3-b299-18a9bfbb6887. Hierarchy shows the real setup UI
+  ("VNC Guard", "Status", "password: not set agent: stopped"); the log says
+  "[VNCGuard] launched, version 1.0". Screenshot:
+  /tmp/opencode/uuid-real.png. Session stopped.
+- Working artifact: Our_version/Apps/VNCGuard-Sim.app.zip
+  231,283 bytes, sha256
+  84fe6738cf4228f2516362fe977632bdadcabdd547c06a268ce19570ac7c0d02,
+  LC_UUID 607160B8-6841-3D43-9CC9-F0669DBDCFBE, rcodesign-signed.
+- Gate after the fix: Work/verify_ipa.py 47/47,
+  Work/check_contract.py 58/58, Work/test_ios_agent.py 14/14.
+
+REMAINING:
+- The controller at https://YOUR-CONTROLLER-HOST.ts.net was returning 502.
+  No local vnc_controll.py process and no listener on 8443/8080/9443 was
+  found. The app is NOT yet connected end-to-end.
+- iOS 18.5 has not been tested with the fixed build.
+- iOS 18.7.12 / 26.7.3 / 27.2.1 on real hardware: no iPhone is available
+  here; the user has no iPhone. Simulator/cloud is the test bed.
+- Revyl free-plan minutes are limited; check the dashboard before many
+  sessions. Each start is 1-3 minutes.
+
+======================================================================
+2. WHAT TO DO NEXT (in order)
+======================================================================
+A. Verify the working artifact has a UUID (do this before any upload):
+   cd /home/boss/Music/VNC_For_Android/VNC_For_IOS
+   llvm-objdump --macho --private-headers \
+     Our_version/Source_code/ios/build/VNCGuard-Sim.app/VNCGuard \
+     | grep -A2 LC_UUID
+   If no UUID: you are building with -no_uuid; fix build.sh (device-only).
+
+B. Upload and start on Revyl (this is the reliable launch oracle):
+   export PATH="$HOME/.revyl/bin:$PATH"
+   export REVYL_AGENT=opencode
+   revyl build upload \
+     --file Our_version/Apps/VNCGuard-Sim.app.zip \
+     --app bfb4c39d-aa1a-4828-a1ef-6a1d5cf31318 \
+     --platform ios --version sim-uuid --json
+   # take the build_id from the response, then:
+   revyl device start --platform ios \
+     --app-id bfb4c39d-aa1a-4828-a1ef-6a1d5cf31318 \
+     --build-version-id <build_id> \
+     --device-model "iPhone 16" --os-version "iOS 27.0" \
+     --no-open --timeout 600 --json
+   Success = device_ready: true. Capture a screenshot and the hierarchy;
+   then stop the session (unless you are continuing the end-to-end test).
+
+C. Start the controller and verify the URL:
+   cd /home/boss/Music/VNC_For_Android/VNC_For_IOS
+   python3 Our_version/vnc_controll.py   # check --help for port/args
+   ss -ltnp | grep -E '8443|8080|9443'
+   curl -k -I https://YOUR-CONTROLLER-HOST.ts.net
+   If the URL still returns 502, fix the local controller / Tailscale
+   tunnel. Do not change the app to work around a dead controller.
+
+D. Connect the app on the simulator:
+   - In the app: Setup -> server URL (https://YOUR-CONTROLLER-HOST.ts.net or
+     the local controller URL), password (use a test password; do not invent
+     user credentials), Start agent.
+   - On the controller: confirm the device appears as "iOS <version>".
+
+E. Test in this order (each isolates one subsystem):
+   info -> battery -> file_list -> download/upload -> screenshot ->
+   setup UI. Then camera/mic/screen if the session/time allows.
+   Record every result in Progress/05-WORKLOG.md (newest first).
+
+F. iOS 18.5 verification:
+   revyl device start ... --os-version "iOS 18.5" with the same build.
+   The app's minimum is 18.0; the setup UI and info should work. Note any
+   API differences (ScreenCaptureKit is 27+; ReplayKit fallback 18-26).
+
+G. Run the gate:
+   python3 Work/verify_ipa.py
+   python3 Work/check_contract.py
+   python3 Work/test_ios_agent.py
+   All must pass before handoff.
+
+H. Stop every Revyl session:
+   revyl device list --json
+   revyl device stop --session-id <id> --json
+
+======================================================================
+3. SKILLS TO USE
+======================================================================
+- Load the `revyl-cli` skill for the base CLI workflow (build/upload/start/
+  install/launch/logs/screenshot/state/stop).
+- Load `revyl-cli-dev-loop` for building/running/viewing/testing a mobile
+  app in a simulator (this task's main loop).
+- Use `revyl-cli-analyze` for failed run/test reports and triage.
+- The `skill` tool loads a skill by id; the ids above are exact.
+- `beatapi` is for web/social data; not needed here.
+- `omarchy` is for Linux desktop config; not relevant.
+- Do not use a subagent for the device session unless you need parallel
+  independent work; the Revyl CLI calls are stateful and the start oracle
+  is the key.
+
+======================================================================
+4. CRITICAL TECHNICAL DETAILS
+======================================================================
+REVYL:
+- App: VNC_For_IOS ios, id bfb4c39d-aa1a-4828-a1ef-6a1d5cf31318,
+  branch base (6b97fd02-e9b9-4bd6-9170-e2f221fc0d56),
+  bundle com.vncguard.ios.
+- CLI: ~/.revyl/bin/revyl (v0.2.116), signed in as the Shaheed org.
+- The .revyl/ dir in the project root holds CLI state; do not delete it.
+- `revyl device start ...` is the launch oracle:
+  * device_ready: true = app launched.
+  * FBSOpenApplicationServiceErrorDomain code=3 = the process launched then
+    exited/crashed (or was refused).
+  * "simctl launch timed out after 180s" = hang.
+  * NSPOSIXErrorDomain code=3 "No such process" can be a transient/stale
+    install; retry once.
+- `revyl device launch` often returns 504 even when the app is fine; do NOT
+  use it as the only crash evidence. A live-session launch of a known-good
+  app (SceneProbe) returns status: launched; that checks the endpoint.
+- `revyl device logs` captures app OSLog (not crash reports). The real app
+  logs "[VNCGuard] launched, version 1.0" from VGAppDelegate.
+- `revyl device hierarchy`, `revyl device screenshot`,
+  `revyl device state list` are useful for proof.
+- Free-plan iOS minutes are billed; stop sessions.
+
+BUILD (SIMULATOR):
+- cd Our_version/Source_code/ios
+- TARGET_OS=simulator \
+  SDK=/home/boss/Music/VNC_For_Android/VNC_For_IOS/Work/toolchain/sdk-sim \
+  ./build.sh
+  -> Our_version/Apps/VNCGuard-Sim.app.zip (unsigned, fixed timestamps)
+- Sign and re-zip:
+  R=Work/toolchain/rcodesign/apple-codesign-0.29.0-x86_64-unknown-linux-musl/rcodesign
+  $R sign Our_version/Source_code/ios/build/VNCGuard-Sim.app
+  rm -f Our_version/Apps/VNCGuard-Sim.app.zip
+  (cd Our_version/Source_code/ios/build && \
+    find VNCGuard-Sim.app -exec touch -h -t 202001010000.00 {} + && \
+    zip -qryX ../../../Our_version/Apps/VNCGuard-Sim.app.zip VNCGuard-Sim.app)
+- The simulator build uses the old Theos ld64 (ld64-609) and the sdk-sim
+  shadow SDK. The lld 23.1.5 experiments are historical; do not repeat them.
+- DEVICE build: ./build.sh (no TARGET_OS) -> Our_version/Apps/VNCGuard-iOS.ipa.
+  Device builds keep -Wl,-no_uuid for reproducibility. Do NOT remove it from
+  the device branch and do NOT overwrite the device IPA with a simulator
+  build.
+
+LC_UUID:
+- The simulator requires LC_UUID. `-Wl,-no_uuid` strips it and makes the app
+  fail at launch with no useful logs. This was the entire launch bug.
+- The device IPA's reproducibility depends on -no_uuid; keep it device-only.
+- Check: llvm-objdump --macho --private-headers <binary> | grep -A2 LC_UUID.
+
+CONTROLLER:
+- Our_version/vnc_controll.py is the shared controller (iOS + Android).
+- Default HTTPS 8443 (443 fallback), HTTP 80/8080, raw TCP 9443.
+- The app is configured in the setup UI (server URL, password, Start agent).
+- The user's URL is https://YOUR-CONTROLLER-HOST.ts.net (Tailscale). It was
+  502; check the local process/listeners and the tunnel before blaming the
+  app.
+- Do not invent credentials/app IDs; use a test password and tell the user.
+
+KNOWN-GOOD MINIMAL APPS (for future bisects):
+- /tmp/opencode/bisectC2/main.m  (AppDelegate/SceneDelegate, launches)
+- /tmp/opencode/probescene/main.m (SceneDelegate, launches)
+- /tmp/opencode/bisectC2/BisectC.app and /tmp/opencode/probescene/SceneProbe.app
+- Do NOT use /tmp/opencode/vncbisect/ios/Sources/App/main.m
+  (ProbeAppDelegate/ProbeSceneDelegate): it is broken and does not launch
+  even with no VNC objects. All subset tests built on it are invalid.
+- /tmp/opencode/subset.sh is the historical subset builder; it is confounded
+  by the Probe main. Do not trust its results.
+
+======================================================================
+5. FAILURES / DEAD ENDS (do not repeat)
+======================================================================
+- lld 23.1.5 (strong and dynamic_lookup) did not fix the launch. Those builds
+  also used -no_uuid, so the test was confounded. The old ld64 works with a
+  UUID.
+- The VGMark marker build showed no marker; that was consistent with a
+  launch-time rejection, not an app-code crash. Do not re-run it.
+- The object-subset bisection on the Probe main is invalid; the Probe main
+  itself crashes with no VNC objects. Build IDs e6ea5014 (core), e6baaa6b
+  (simple), b25e3f9e (base), 5348fbac (base-old) are historical.
+- The lld Bisect A "180s hang" was likely the same missing-UUID failure
+  reported as a timeout.
+- Do not trust a launch failure without checking LC_UUID first.
+- `revyl device launch` 504 is not proof of a crash; use the start oracle.
+
+======================================================================
+6. SUCCESSES / VERIFIED FACTS
+======================================================================
+- The real app launches on Revyl iOS 27.0 with LC_UUID; the setup UI is
+  visible; the log confirms didFinishLaunching.
+- Build 7211a5c5 / session e7020e7b is the proof.
+- The gate passes 47/58/14 after the build.sh change.
+- The device IPA is unchanged; the simulator artifact is the working one.
+- The controller protocol tests (fake iOS agent) pass.
+
+======================================================================
+7. BUG REPORTS / OPEN ISSUES
+======================================================================
+- FIXED: -Wl,-no_uuid in simulator builds stripped LC_UUID; Revyl iOS 27.0
+  refused to launch (FBS code 3, no logs). Fixed in build.sh (device-only).
+- ENVIRONMENT: https://YOUR-CONTROLLER-HOST.ts.net returns 502; no local
+  vnc_controll.py/listener. Not an app bug; start the controller.
+- TEST INFRA: /tmp/opencode/vncbisect Probe main is broken; use
+  BisectC2/SceneProbe main for future minimal apps.
+- TEST INFRA: revyl device launch 504 is unreliable; use the start oracle.
+- NO CRASH REPORTS: revyl crash_evidence was inconclusive; worker API 401;
+  logs only. The UUID finding came from binary comparison, not crash logs.
+- FREE PLAN: iOS minutes are limited; check before heavy testing.
+
+======================================================================
+8. RULES / CONSTRAINTS
+======================================================================
+- Keep all work inside /home/boss/Music/VNC_For_Android/VNC_For_IOS/.
+  Other trees (NEED_help, Parental_Control, /home/boss/Music/VNC_For_Android)
+  are read-only.
+- Do not edit NEED_help or Parental_Control. Do not create accounts, invent
+  credentials/app IDs, commit, or push.
+- Update Progress/ as work proceeds (the user asks every ~5 minutes). Keep
+  05-WORKLOG.md newest-first; add the date/time and build IDs.
+- The user has no iPhone; simulator/cloud is the test bed. Be honest about
+  what is unverified.
+- Stop Revyl sessions at the end unless the user asks to keep one open.
+- The project is not a git repo; Proof of Changes is not set up. Do not
+  create a repo without asking.
+- If the shell is fish, run heredocs/loops via `bash -lc '...'`.
+
+======================================================================
+9. QUICK REFERENCE: KEY PATHS
+======================================================================
+- Progress/00-START-HERE.md (uppercase), 01-FEASIBILITY.md,
+  02-ARCHITECTURE.md, 03-PROTOCOL.md, 04-BUILD.md, 05-WORKLOG.md,
+  06-FUTURE-AGENTS.md
+- Our_version/Source_code/ios/build.sh
+- Our_version/Source_code/ios/Sources/App/main.m, VGAppDelegate.m,
+  VGSceneDelegate.m, VGSetupViewController.m, VGAgent.m,
+  VGCommandDispatcher.m
+- Our_version/Source_code/ios/Sources/Core/*, Sources/Features/*
+- Our_version/vnc_controll.py
+- Our_version/Apps/VNCGuard-iOS.ipa (device, unchanged)
+- Our_version/Apps/VNCGuard-Sim.app.zip (working simulator)
+- Work/verify_ipa.py, check_contract.py, test_ios_agent.py, run_checks.sh
+- Work/toolchain/sdk-sim, Work/toolchain/rcodesign/...
+- /tmp/opencode/uuid-real.png (proof screenshot)
+- /tmp/opencode/bisectC2/main.m, /tmp/opencode/probescene/main.m
+
+======================================================================
+10. FIRST COMMANDS TOMORROW
+======================================================================
+cd /home/boss/Music/VNC_For_Android/VNC_For_IOS
+cat ins.txt
+cat Progress/00-START-HERE.md
+sed -n '1,160p' Progress/05-WORKLOG.md
+cat Progress/04-BUILD.md
+cat Progress/06-FUTURE-AGENTS.md
+# then follow section 2: verify UUID, start the controller, upload/start the
+# simulator app, connect and test end-to-end, update Progress, stop sessions.

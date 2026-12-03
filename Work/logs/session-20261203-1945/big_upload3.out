@@ -1,0 +1,6 @@
+device 754C94EE-BEDC-413F-A1AD-080F01E5B06D (arm64, iOS 27.0)
+upload ok=True 131.5s (31.1 KB/s) {"path": "/Users/admin/Library/Developer/CoreSimulator/Devices/E8ACD9A2-88E9-4615-98D0-D8EEB3B066AD/data/Containers/Data/Application/6921A7A7-E5D2-4A26-B80D-5F3
+file_stat size=4194304 match=True
+read-back @0: 65536 B identical=True
+read-back @4128768: 65536 B identical=True
+agent still connected: True

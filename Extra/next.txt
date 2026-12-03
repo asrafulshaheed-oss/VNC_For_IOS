@@ -1,0 +1,9 @@
+welll, you need to update all test_progress now, 
+I am now moving to new ai agent 
+
+also update what ai agent should do next to finish the complete project 
+
+I am moving right now , so update in that way 
+also put instructions what next ai agent should do , 
+what test , how to test, 
+what need fixes etc 

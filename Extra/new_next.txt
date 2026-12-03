@@ -1,0 +1,32 @@
+previously I told my ai agent : 
+/home/boss/Music/VNC_For_Android/VNC_For_IOS/Extra/todo.txt 
+
+now project is finished
+read: /home/boss/Music/VNC_For_Android/VNC_For_IOS/README.md
+
+also you can check : /home/boss/Music/VNC_For_Android/VNC_For_IOS/test_progress/   -- read all files here , 
+
+remembers all the rules , allowed workind dir, not allowed dir,  update test_progress  at least every 5 minutes,  etc 
+and now  keep going , you may need to use commands : /check-ios , /revyl-cli for testing, 
+omarchy server: https://YOUR-CONTROLLER-HOST.ts.net
+also this folder: /home/boss/Music/VNC_For_Android/VNC_For_IOS/Parental_Control
+contains some ios apps that you might helpful for the job .
+specially with reboot surviving, screen-render , permissions etc 
+also don't forget  to update  test_progress at least every 5 minutes 
+
+finally make every thing bugless, consistent , fast and best 
+please do online deep research to make them perfect , 
+
+just reminder :
+
+you should  care about fast performance and time complexity , use competitive programming , advanced coding , advanced algorithm
+please do online deep research to make them perfect , 
+also it should be consistent , persistent , survice reboot , poweroff -poweron
+please do online deep research to make them perfect , 
+remember to update test_progress as it is said at least every 5 minutes 
+feel free to ask first if you have any questions and doubt 
+
+before giving me final , double check for bugs and any possible issues
+
+
+now continue

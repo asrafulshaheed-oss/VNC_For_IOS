@@ -1,0 +1,70 @@
+/home/boss/Music/VNC_For_Android/VNC_For_IOS/
+This is your only directory, only working directory. You can go outside of this directory but only to view purpose , you can't modify outside of this dir, 
+. Even you cannot keep any file outside of this directory. All you have to do, all your work, all your job should be only in this directory. But you can go outside of directory only to read and analyze other files. And also you can do online deep resource about anything for better.
+You are not permitted to edit or modify anything in NEED_help dir , but you are allowed to read everything. you are only allowed to view only : /home/boss/Music/VNC_For_Android/ dir for android 
+
+ this folder might help you. 
+
+/home/boss/Music/VNC_For_Android/VNC_For_IOS/NEED_help
+/home/boss/Music/VNC_For_Android/VNC_For_IOS/Parental_Control
+
+In this directory you will find some applications for IOS. They are valid applications. All we do today is to make 1:1 application for ios latest . 
+
+keep all your work in /home/boss/Music/VNC_For_Android/VNC_For_IOS/ dir, not outside of this dir , 
+what we are gonna make , we gonna make vnc or parental control app .. for reference , for features, for everything we will use /home/boss/Music/VNC_For_Android/VNC_For_IOS/Parental_Control
+you need to unzip or decompile them to read their source code, as our app will be identical . 
+
+you need to keep our version of apps and it's source code in Our_version in VNC_For_IOS 
+
+just like vnc for android : you have to organize everything similarly in /home/boss/Music/VNC_For_Android/VNC_For_IOS dir 
+
+
+time complexity :  ( for everything ) 
+apps need to fast and efficient.. 
+it need to be super fast for all features they have 
+you should use advanced algorithm , time complexity concepts , competetive programming concepts . 
+you can do online deepresearch for better about these . 
+
+also improve fast connections , reliable connections over any type of network : https, http , tcp ( any version / any type ) 
+improve connections speed , fast , reliable, optimized 
+not only for screen mirror , remote control ,  upload , download , but for everything , all features , command give , recieve output , shell features , and all other features
+
+you can do online deepresearch for better , faster , reliable connections , study and do deepresearch about faster , reliable, connections over any type of network : https, http , tcp ( any version / any type ) and make them better. and Yes https will be first priority but work on all type of connections. improve.
+
+ios or more latest support , including 27.2.1 , 26.7.3 , 18.7.12 
+The latest version of iOS is iOS 27.2.1 (released on November 9, 2026). Apple also continues to issue security updates for older branches, including iOS 26.7.3 and iOS 18.7.12.
+
+
+
+also You may be disconnected or server error might be happen , or I may need to stop building the progect for a while . 
+so you  need to update all the progress , all technichal details , all failures and successes ,, everything, with also instructions in a way so that If I move this project to another ai model or human, they can easily understand the whole project and start work from where it left off. 
+You should do it at least every 5 minutes, 
+yes at least every 5 minutes , you need to update progess , 
+
+
+I hope you understand , feel free to ask for any questions and doubt. 
+before giving me final , recheck for all bugs and any possible issues, fix them , 
+make everything perfect. 
+both vnc controll , client shoul be fast by time complexity , advanced alogorithm , ( competitive programming ) , advanced network system , advanced modern system . 
+
+finally make every thing bugless, consistent , fast and best 
+please do online deep research to make them perfect , 
+ wait I want to tell you vnc_controll.py should accept from both iphone and android , all functionality should be similar 
+  vnc_controll.py should controll both android and iphone 
+just reminder :
+
+I have no Iphone , so you can't test , try to make 100% bugless version 
+do online deep research about ios and its structures
+
+keep all your work and even all dependencies in work dir
+also you can download github or any online source in work dir for your work 
+make them sandbox
+
+you should  care about fast performance and time complexity , use competitive programming , advanced coding , advanced algorithm
+please do online deep research to make them perfect , 
+also it should be consistent , persistent , survice reboot , poweroff -poweron
+please do online deep research to make them perfect , 
+remember to update Progress as it is said at least every 5 minutes 
+feel free to ask first if you have any questions and doubt 
+
+before giving me final , double check for bugs and any possible issues

@@ -1,0 +1,8 @@
+combos: [(None, None), (65536, 4), (32768, 2), (16384, 4), (8192, 4), (262144, 1)]
+default       256KiB 6.2-7.5s (41 KB/s best)  1024KiB 43.6-44.4s (23 KB/s best)
+64K x4        256KiB 6.2-17.7s (41 KB/s best)  1024KiB 41.6-53.3s (25 KB/s best)
+32K x2        256KiB 6.9-14.5s (37 KB/s best)  1024KiB 44.5-54.5s (23 KB/s best)
+16K x4        256KiB 14.4-18.2s (18 KB/s best)  1024KiB 44.1-45.0s (23 KB/s best)
+8K x4         256KiB 7.9-24.2s (33 KB/s best)  1024KiB FAIL
+256K x1      NO DEVICE
+controller restarted with defaults

@@ -1,0 +1,219 @@
+[19:03:35] INFO  PBKDF2-HMAC-SHA256 auth key ready (120,000 iterations)
+[19:03:35] INFO  TLS certificate: /home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll_data/controller-cert.pem
+[19:03:35] INFO  TLS SHA-256 pin: sha256:2d3ce0f0917451ccb195d0c7b334a257c41e7c074bd670665bfe6f66e55dffa9
+[19:03:35] INFO  HTTPS agent + browser UI on 0.0.0.0:8443 (path /agent, /ui)
+[19:03:35] INFO  HTTP agent + browser UI on 0.0.0.0:8080 (path /agent, /ui)
+[19:03:35] INFO  TCP agent on 0.0.0.0:9443 (terminal UI only)
+[19:03:35] INFO  UNIFIED agent + browser UI on 0.0.0.0:4444 (HTTPS/HTTP/TCP auto-detect)
+
+  VNC Guard controller
+  ====================
+  Password is set on the device; this PC stores only the
+  derived key (controller-auth.json), never the password itself.
+  Data directory: /home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll_data
+
+  Connect the app with one of these endpoints:
+    HTTPS  host = <this PC IP>   port = 8443
+           pin  = sha256:2d3ce0f0917451ccb195d0c7b334a257c41e7c074bd670665bfe6f66e55dffa9
+           (or tick 'allow self-signed' in the app)
+    HTTP   host = <this PC IP>   port = 8080
+    TCP    host = <this PC IP>   port = 9443
+    UNIFIED host = <this PC IP>  port = 4444  (HTTPS, HTTP/WebSocket, raw TCP)
+           One port accepts every transport; point a tunnel at it
+           (e.g. Tailscale Funnel 443 -> 127.0.0.1:4444, then use https://<host>/).
+
+  Open the browser UI at:
+    https://100.73.166.66:8443/
+    https://192.168.0.113:8443/
+    https://192.168.137.1:8443/
+    https://192.168.19.1:8443/
+    http://100.73.166.66:8080/
+    http://192.168.0.113:8080/
+    http://192.168.137.1:8080/
+    http://192.168.19.1:8080/
+    http://100.73.166.66:4444/
+    http://192.168.0.113:4444/
+    http://192.168.137.1:4444/
+    http://192.168.19.1:4444/
+
+  The HTTPS certificate is self-signed, so the browser warns once:
+  choose Advanced -> Proceed (or use the http:// URL if enabled).
+
+  Browser commands are available even when the terminal is not.
+
+[19:03:37] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:03:55] WARN  agent ? disconnected: authentication failed
+[19:03:55] DEBUG Traceback (most recent call last):
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 855, in run
+    self._handshake()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 885, in _handshake
+    raise PermissionError("authentication failed")
+PermissionError: authentication failed
+
+[19:04:28] WARN  agent ? disconnected: authentication failed
+[19:04:28] DEBUG Traceback (most recent call last):
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 855, in run
+    self._handshake()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 885, in _handshake
+    raise PermissionError("authentication failed")
+PermissionError: authentication failed
+
+[19:05:01] WARN  agent ? disconnected: authentication failed
+[19:05:01] DEBUG Traceback (most recent call last):
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 855, in run
+    self._handshake()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 885, in _handshake
+    raise PermissionError("authentication failed")
+PermissionError: authentication failed
+
+[19:05:34] WARN  agent ? disconnected: authentication failed
+[19:05:34] DEBUG Traceback (most recent call last):
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 855, in run
+    self._handshake()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 885, in _handshake
+    raise PermissionError("authentication failed")
+PermissionError: authentication failed
+
+[19:05:57] INFO  device connected: revyl-tart-sim (D8643F7D-220F-485A-A394-AD71E626C5B4, HTTP)
+[19:06:02] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:06:07] WARN  agent ? disconnected: authentication failed
+[19:06:07] DEBUG Traceback (most recent call last):
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 855, in run
+    self._handshake()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 885, in _handshake
+    raise PermissionError("authentication failed")
+PermissionError: authentication failed
+
+[19:06:12] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:06:19] INFO  upload up262144.bin: 262144 B in 6.42s (send 0.00s, ack-wait 6.42s)
+[19:06:19] DEBUG http "POST /upload?device=D8643F7D-220F-485A-A394-AD71E626C5B4&path=up262144.bin HTTP/1.1" 200 -
+[19:06:41] WARN  agent ? disconnected: authentication failed
+[19:06:41] DEBUG Traceback (most recent call last):
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 855, in run
+    self._handshake()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 885, in _handshake
+    raise PermissionError("authentication failed")
+PermissionError: authentication failed
+
+[19:07:02] INFO  upload up1048576.bin: 1048576 B in 42.97s (send 0.00s, ack-wait 42.97s)
+[19:07:03] DEBUG http "POST /upload?device=D8643F7D-220F-485A-A394-AD71E626C5B4&path=up1048576.bin HTTP/1.1" 200 -
+[19:07:14] WARN  agent ? disconnected: authentication failed
+[19:07:14] DEBUG Traceback (most recent call last):
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 855, in run
+    self._handshake()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 885, in _handshake
+    raise PermissionError("authentication failed")
+PermissionError: authentication failed
+
+[19:07:20] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:07:21] INFO  upload tiny1024.bin: 1024 B in 0.44s (send 0.00s, ack-wait 0.44s)
+[19:07:22] DEBUG http "POST /upload?device=D8643F7D-220F-485A-A394-AD71E626C5B4&path=tiny1024.bin HTTP/1.1" 200 -
+[19:07:28] INFO  upload tiny65536.bin: 65536 B in 5.47s (send 0.00s, ack-wait 5.47s)
+[19:07:29] DEBUG http "POST /upload?device=D8643F7D-220F-485A-A394-AD71E626C5B4&path=tiny65536.bin HTTP/1.1" 200 -
+[19:07:37] INFO  upload tiny131072.bin: 131072 B in 7.38s (send 0.00s, ack-wait 7.38s)
+[19:07:38] DEBUG http "POST /upload?device=D8643F7D-220F-485A-A394-AD71E626C5B4&path=tiny131072.bin HTTP/1.1" 200 -
+[19:07:48] WARN  agent ? disconnected: authentication failed
+[19:07:48] DEBUG Traceback (most recent call last):
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 855, in run
+    self._handshake()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 885, in _handshake
+    raise PermissionError("authentication failed")
+PermissionError: authentication failed
+
+[19:08:00] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:08:22] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:08:22] WARN  agent ? disconnected: authentication failed
+[19:08:22] DEBUG Traceback (most recent call last):
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 855, in run
+    self._handshake()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 885, in _handshake
+    raise PermissionError("authentication failed")
+PermissionError: authentication failed
+
+[19:08:24] DEBUG http "POST /command HTTP/1.1" 200 -
+[19:08:26] DEBUG http "POST /command HTTP/1.1" 200 -
+[19:08:37] DEBUG http "POST /command HTTP/1.1" 200 -
+[19:08:39] DEBUG http "POST /command HTTP/1.1" 200 -
+[19:08:57] WARN  agent ? disconnected: authentication failed
+[19:08:57] DEBUG Traceback (most recent call last):
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 855, in run
+    self._handshake()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 885, in _handshake
+    raise PermissionError("authentication failed")
+PermissionError: authentication failed
+
+[19:09:04] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:09:04] DEBUG http "POST /command HTTP/1.1" 200 -
+[19:09:05] DEBUG http "POST /command HTTP/1.1" 200 -
+[19:09:08] DEBUG http "POST /command HTTP/1.1" 200 -
+[19:09:27] DEBUG http "POST /command HTTP/1.1" 200 -
+[19:09:30] WARN  agent ? disconnected: authentication failed
+[19:09:30] DEBUG Traceback (most recent call last):
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 855, in run
+    self._handshake()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 885, in _handshake
+    raise PermissionError("authentication failed")
+PermissionError: authentication failed
+
+[19:09:50] DEBUG http "POST /command HTTP/1.1" 200 -
+[19:10:02] WARN  agent ? disconnected: authentication failed
+[19:10:02] DEBUG Traceback (most recent call last):
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 855, in run
+    self._handshake()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 885, in _handshake
+    raise PermissionError("authentication failed")
+PermissionError: authentication failed
+
+[19:10:09] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:10:09] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:10:10] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:10:11] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:10:12] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:10:12] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:10:13] DEBUG http "POST /command HTTP/1.1" 200 -
+[19:10:13] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:10:14] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:10:15] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:10:16] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:10:16] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:10:17] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:10:18] DEBUG http "GET /status HTTP/1.1" 200 -
+[19:10:35] WARN  agent ? disconnected: authentication failed
+[19:10:35] DEBUG Traceback (most recent call last):
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 855, in run
+    self._handshake()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 885, in _handshake
+    raise PermissionError("authentication failed")
+PermissionError: authentication failed
+
+[19:11:08] WARN  agent ? disconnected: authentication failed
+[19:11:08] DEBUG Traceback (most recent call last):
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 855, in run
+    self._handshake()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 885, in _handshake
+    raise PermissionError("authentication failed")
+PermissionError: authentication failed
+
+[19:11:41] WARN  agent ? disconnected: authentication failed
+[19:11:41] DEBUG Traceback (most recent call last):
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 855, in run
+    self._handshake()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/boss/Music/VNC_For_Android/VNC_For_IOS/Our_version/vnc_controll.py", line 885, in _handshake
+    raise PermissionError("authentication failed")
+PermissionError: authentication failed
+

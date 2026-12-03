@@ -1,0 +1,34 @@
+# ---------------------------------------------------------------------------
+# VNC Guard iOS — repository hygiene
+# The app, controller, sources, docs and test evidence are all tracked.
+# Everything below is intentionally NOT uploaded.
+# ---------------------------------------------------------------------------
+
+# Third-party reference material (read-only study copies, >1.5 GB total).
+# They are not part of this project's work and must never be redistributed.
+Parental_Control/
+NEED_help/
+
+# Build toolchain and regenerable build outputs (~1.5 GB of toolchain).
+Work/toolchain/
+Work/sim-signed/
+Our_version/Source_code/ios/build/
+
+# Controller runtime state: PBKDF2 password verifier, TLS private key,
+# pid file, test upload/download payloads. All regenerate on next start
+# with VNCGUARD_PASSWORD set.
+Our_version/vnc_controll_data/
+
+# Revyl CLI state — contains the account email and session identifiers.
+.revyl/
+test_progress/.revyl/
+
+# Signing material: keystore.properties contains store/key passwords and
+# the .jks is private key material (unused by the iOS build pipeline).
+Our_version/keystore/
+
+# Python caches / editor droppings
+__pycache__/
+*.pyc
+*.swp
+.DS_Store
